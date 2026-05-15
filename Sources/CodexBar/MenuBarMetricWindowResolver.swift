@@ -110,6 +110,11 @@ enum MenuBarMetricWindowResolver {
                 secondary: snapshot.secondary,
                 tertiary: snapshot.tertiary)
         }
+        if provider == .claude, snapshot.providerCost?.resetsAt == nil,
+           let extraUsage = Self.extraUsageWindow(snapshot: snapshot)
+        {
+            return extraUsage
+        }
         return snapshot.primary ?? snapshot.secondary
     }
 
